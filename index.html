@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lê Thanh Trúc — Portfolio</title>
+    <meta
+      name="description"
+      content="Lê Thanh Trúc — Chuyên môn GIS, Bản đồ web, Phân tích dữ liệu địa lý"
+    />
+    <style>
+      :root {
+        --bg: #fbf7f3; /* be / trắng ấm */
+        --card: #ffffff;
+        --muted: #6b6b6b;
+        --accent: #9aa07a; /* xanh lá nhạt */
+        --accent-2: #d9d7ca;
+        --glass: rgba(255, 255, 255, 0.7);
+        --maxw: 980px;
+        --radius: 12px;
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: linear-gradient(180deg, var(--bg), #f7f5f2);
+        color: #222;
+        line-height: 1.5;
+      }
+      .wrap {
+        max-width: var(--maxw);
+        margin: 32px auto;
+        padding: 28px;
+      }
+      header {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+      .card {
+        background: var(--card);
+        border-radius: var(--radius);
+        box-shadow: 0 8px 30px rgba(20, 20, 20, 0.06);
+        padding: 22px;
+      } /* avatar */
+      .avatar {
+        width: 110px;
+        height: 110px;
+        border-radius: 16px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(180deg, var(--accent-2), #fff);
+      }
+
+      .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Giúp ảnh vừa khung, không méo */
+        object-position: center; /* Canh giữa ảnh */
+      }
+
+      .hero-info {
+        flex: 1;
+      }
+      h1 {
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: 0.2px;
+      }
+      .meta {
+        color: var(--muted);
+        margin-top: 6px;
+        font-size: 14px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      /* main content */
+      main .section {
+        margin-bottom: 18px;
+      }
+      .section h2 {
+        margin: 0 0 10px 0;
+        font-size: 16px;
+      }
+      p.small {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      /* badges */
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .badge {
+        background: var(--accent-2);
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 13px;
+        color: #3b3b3b;
+      }
+
+      /* experience list */
+      .item {
+        padding: 12px;
+        border-radius: 10px;
+        background: linear-gradient(180deg, #fff, #fbfbfb);
+        border: 1px solid rgba(10, 10, 10, 0.03);
+      }
+      .item h3 {
+        margin: 0;
+        font-size: 15px;
+      }
+      .item .muted {
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+
+      /* skills */
+      .skill {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 8px 0;
+      }
+      .bar {
+        height: 8px;
+        background: #eee;
+        border-radius: 6px;
+        flex: 1;
+        margin-left: 12px;
+        overflow: hidden;
+      }
+      .bar > i {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent), #7fa17d);
+        border-radius: 6px;
+      }
+
+      /* projects */
+      .projects {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .project {
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid rgba(0, 0, 0, 0.04);
+        background: #fff;
+      }
+      .project p {
+        margin: 8px 0 0 0;
+        color: var(--muted);
+      }
+
+      /* contact */
+      .contact a {
+        display: inline-block;
+        margin-top: 8px;
+        text-decoration: none;
+        padding: 10px 14px;
+        border-radius: 10px;
+        background: var(--accent);
+        color: #fff;
+      }
+
+      footer {
+        margin-top: 24px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* responsive */
+      @media (max-width: 880px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        header {
+          flex-direction: row;
+        }
+        .avatar {
+          width: 88px;
+          height: 88px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="card" role="banner">
+        <header>
+          <div class="avatar">
+            <img src="./avt.jpg" alt="Ảnh đại diện" />
+          </div>
+
+          <div class="hero-info">
+            <h1>Lê Thanh Trúc</h1>
+            <div class="meta">
+              Cử nhân Địa lí — Đại học Sư Phạm TP. HCM • Chuyên môn: GIS & Bản
+              đồ web
+            </div>
+            <div
+              style="
+                margin-top: 12px;
+                display: flex;
+                gap: 10px;
+                align-items: center;
+                flex-wrap: wrap;
+              "
+            >
+              <span class="badge">TP. Hồ Chí Minh</span>
+              <span class="badge">Freelance GIS</span>
+              <span class="badge">Email: thanhtruc14ct@gmail.com</span>
+              <span class="badge">Điện thoại: 0879 252 558</span>
+            </div>
+          </div>
+        </header>
+      </div>
+      <div class="grid">
+        <main>
+          <section class="card section" id="about">
+            <h2>Giới thiệu</h2>
+            <p class="small">
+              Mình là Lê Thanh Trúc — chuyên viên GIS tập trung vào thiết kế bản
+              đồ web, xử lý dữ liệu không gian và trình bày thông tin địa lý
+              trực quan. Mình thích làm việc trên các dự án giáo dục, di sản và
+              cộng đồng. Portfolio này dùng để trình bày kinh nghiệm và nhận job
+              freelance.
+            </p>
+          </section>
+
+          <section class="card section" id="experience">
+            <h2>Kinh nghiệm</h2>
+            <div class="item">
+              <h3>Chuyên viên GIS (Freelance)</h3>
+              <div class="muted">2023 — Nay</div>
+              <p>
+                Thiết kế WebGIS, xử lý dữ liệu GeoJSON / Shapefile, tích hợp bản
+                đồ Leaflet và Mapbox cho website, tối ưu hiển thị mobile.
+              </p>
+            </div>
+
+            <div style="height: 10px"></div>
+
+            <div class="item">
+              <h3>Thực tập sinh — Phòng Khoa học Dữ liệu (dự án ngắn hạn)</h3>
+              <div class="muted">2021 (3 tháng)</div>
+              <p>
+                Hỗ trợ thu thập dữ liệu trường học và tạo bản đồ phân bố phục vụ
+                báo cáo.
+              </p>
+            </div>
+          </section>
+
+          <section class="card section" id="projects">
+            <h2>Dự án tiêu biểu</h2>
+            <div class="projects">
+              <div class="project">
+                <strong>WebGIS "Di sản địa phương"</strong>
+                <p>
+                  Web bản đồ tương tác hiển thị điểm di tích, hình ảnh và mô tả.
+                  Công nghệ: QGIS → GeoJSON → Leaflet.
+                </p>
+              </div>
+              <div class="project">
+                <strong>Bản đồ phân bố trường học</strong>
+                <p>
+                  Bản đồ và báo cáo phân tích thời gian di chuyển trung bình của
+                  học sinh, hỗ trợ đề xuất điều chỉnh tuyến xe.
+                </p>
+              </div>
+              <div class="project">
+                <strong>Dashboard số liệu môi trường (mẫu)</strong>
+                <p>
+                  Dashboard tóm tắt chỉ số môi trường theo quận/huyện, dùng cho
+                  báo cáo nội bộ.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="card section" id="education">
+            <h2>Học vấn</h2>
+            <div class="item">
+              <h3>Đại học Sư Phạm TP. HCM — Khoa Địa lí</h3>
+              <div class="muted">Cử nhân Địa lí — Tốt nghiệp 2022</div>
+              <p>
+                Đã học các môn: GIS, Viễn thám, Thống kê không gian, Địa lý phát
+                triển.
+              </p>
+            </div>
+          </section>
+
+          <section class="card section" id="skills">
+            <h2>Kỹ năng</h2>
+            <div class="badges" style="margin-bottom: 12px">
+              <span class="badge">QGIS</span>
+              <span class="badge">Leaflet / Mapbox</span>
+              <span class="badge">GeoJSON / Shapefile</span>
+              <span class="badge">HTML & CSS</span>
+              <span class="badge">Excel nâng cao</span>
+              <span class="badge">Python (pandas, geopandas) — cơ bản</span>
+            </div>
+
+            <div class="skill">
+              <div>Mapping</div>
+              <div class="bar" aria-hidden><i style="width: 86%"></i></div>
+            </div>
+            <div class="skill">
+              <div>Data cleaning</div>
+              <div class="bar" aria-hidden><i style="width: 78%"></i></div>
+            </div>
+            <div class="skill">
+              <div>Web embedding</div>
+              <div class="bar" aria-hidden><i style="width: 72%"></i></div>
+            </div>
+          </section>
+        </main>
+
+        <aside>
+          <div class="card" style="position: sticky; top: 24px">
+            <section class="section contact" id="contact">
+              <h2>Liên hệ</h2>
+              <p class="small">
+                Nếu bạn muốn mời làm việc hoặc có câu hỏi, liên hệ qua:
+                thanhtruc14ct@gmail.com
+              </p>
+              <div style="margin-top: 10px">
+                <a
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=thanhtruc14ct@gmail.com"
+                  target="_blank"
+                  style="
+                    display: inline-block;
+                    background: var(--accent);
+                    color: #fff;
+                    padding: 10px 16px;
+                    border-radius: 10px;
+                    font-weight: 600;
+                    text-decoration: none;
+                  "
+                >
+                  ✉️ Gửi email
+                </a>
+              </div>
+              <div style="margin-top: 10px; color: var(--muted)">
+                Điện thoại: 0879 252 558
+              </div>
+              <div style="margin-top: 14px">
+                <a
+                  href="./portfolio.pdf"
+                  download="CV-LeThanhTruc.pdf"
+                  style="
+                    display: inline-block;
+                    background: var(--accent);
+                    color: #fff;
+                    padding: 10px 16px;
+                    border-radius: 10px;
+                    font-weight: 600;
+                    text-decoration: none;
+                    margin-top: 10px;
+                  "
+                >
+                  📄 Tải CV (PDF)
+                </a>
+              </div>
+            </section>
+
+            <section
+              class="section"
+              style="
+                border-top: 1px dashed rgba(0, 0, 0, 0.06);
+                padding-top: 12px;
+              "
+            >
+              <h2>Thông tin nhanh</h2>
+              <p class="small">
+                • Hình thức làm việc: Freelance / Remote • Ngôn ngữ: Tiếng Việt
+                (thành thạo), Tiếng Anh (đọc hiểu).
+              </p>
+            </section>
+          </div>
+        </aside>
+      </div>
+
+      <footer>© <strong>Lê Thanh Trúc</strong></footer>
+    </div>
+  </body>
+</html>
